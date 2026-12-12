@@ -13,6 +13,28 @@ Every KPI uses the same definition as the Power BI measures and is tested agains
 |---|---|---|
 | ![](docs/app_overview.png) | ![](docs/app_advisors.png) | ![](docs/app_clients.png) |
 
+## How the app relates to the Assignment 7 Power BI report
+| App page | Relationship to Power BI | Notes |
+|---|---|---|
+| Growth Overview | **Replaces** Page 1, *Growth Drivers* | Same KPIs, the same waterfall split and the same tier and region splits, plus a monthly AUM trend and the audited summary |
+| Advisor Explorer | **New** (the report had no advisor view) | An advisor scorecard for all 25 advisors, then a drill into one advisor's trend and top clients |
+| Client Explorer | **Extends** Page 2, *Segment Detail* | With Tier = HNW, its client count and average AUM equal the drill-through cards (687 clients, $3.71M). It adds a top-N client list and a single-client lookup |
+| About & Definitions | **New** | KPI definitions, verification, limitations, AI use |
+
+![Power BI vs Streamlit, same filters](design/side_by_side_growth.png)
+
+## Reconciliation: app vs. Assignment 6 vs. Assignment 7 Power BI
+All values use the same filters: **year 2024, all tiers, all regions** (the app's defaults). The HNW row uses Tier = HNW, which matches the Power BI drill-through.
+
+| On-screen number (page) | Streamlit app | A6 verified (pandas, `hw06/reports`) | A7 Power BI (`hw07/reports/kpi_reconciliation.csv`) | Match |
+|---|---|---|---|---|
+| Ending AUM (Growth Overview) | $12.73B | 12,729,572,078.86 | 12,729,572,078.86 | ✅ |
+| Net flows (Growth Overview) | $77.5M | 77,513,055.26 | 77,513,055.26 | ✅ |
+| Market change (Growth Overview) | $2.01B | 2,007,087,286.60 | 2,007,087,286.60 | ✅ |
+| Organic growth rate (Growth Overview) | 0.73% | 0.007282 | 0.007282 | ✅ |
+| HNW ending AUM (Growth Overview, Tier = HNW) | $2.55B | 2,548,521,154.33 | 2,548,521,154.33 | ✅ |
+| HNW fee yield (Advisor Explorer, Tier = HNW) | 61.4 bps | 61.3857 | 61.3857 | ✅ |
+
 ## Structure
 ```
 hw08/
@@ -24,7 +46,9 @@ hw08/
 ├── data/wildcat/           the five clean CSVs the app reads (largest ~17 MB)
 ├── requirements.txt        streamlit, pandas, plotly    ·  requirements-dev.txt adds pytest
 ├── spec.md                 specification
-└── docs/                   screenshots
+├── design/                 Power BI vs Streamlit side-by-side image
+├── claude/ai_use_log.md    how AI was used
+└── docs/                   screenshots of each page (2024 defaults)
 ```
 
 ## Run locally (Windows cmd, from `hw08`)
@@ -38,8 +62,19 @@ The data path is built from the package's own location (`Path(__file__)`), so th
 
 ## Test
 ```
-pytest -q        →  31 passed
+pytest -q
+...............................                                          [100%]
+31 passed
 ```
+**Do the tests catch real mistakes?** I broke the code on purpose three ways and ran `test_metrics.py` each time:
+
+| Deliberate bug | Result |
+|---|---|
+| Ending AUM summed across months (the balance trap) | 15 tests failed |
+| Return-suspect rows included in AUM-weighted alpha | 2 tests failed |
+| 2020's missing prior year treated as 0 | 1 test failed |
+
+With the code restored, all tests pass again.
 - **`test_metrics.py`** (24 tests). It checks every KPI function against the Assignment 6–7 reconciled values, to the cent or 1e-6:
   - firm all years: Ending AUM $12,729,572,078.86, 2,325 clients, fees $204,675,583.12, net flows $327,439,026.62, fee yield 43.342 bps, alpha 1.448%, Top 10 share 6.159%;
   - 2024: LY $10,644,971,737.00, YoY 19.583%, fee yield 43.154 bps;
@@ -60,9 +95,10 @@ pytest -q        →  31 passed
    - repository `spiper02/mis3060-bi-ai`
    - branch `main`
    - main file path **`hw08/streamlit_app.py`**
-3. Under **Advanced settings**, set the Python version to match the local venv (3.13), then click **Deploy** and watch the build log. Community Cloud installs `hw08/requirements.txt`, the one next to the main file.
-4. Open the URL in a private window and check the overview against the tests: $12.73B, $77.5M, $2.01B, 0.73% for 2024.
-5. Every `git push` redeploys. The app sleeps after 12 hours without traffic and wakes on the next visit.
+3. The theme is also copied to the **repository root** (`.streamlit/config.toml`). Community Cloud runs the app from the repo root, so that is the copy it reads.
+4. Under **Advanced settings**, set the Python version to match the local venv (3.13), then click **Deploy** and watch the build log. Community Cloud installs `hw08/requirements.txt`, the one next to the main file.
+5. Open the URL in a private window and check the overview against the tests: $12.73B, $77.5M, $2.01B, 0.73% for 2024.
+6. Every `git push` redeploys. The app sleeps after 12 hours without traffic and wakes on the next visit.
 
 The app is public, which is fine for synthetic Wildcat data and never acceptable for real client data. There are no secrets and no API keys.
 
