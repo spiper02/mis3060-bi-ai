@@ -1,0 +1,13 @@
+decision,table,issue,action,rows_affected,note
+D1,fact_transactions,security_id stored as float text,standardize,197175,"orphans 197,175 -> 0"
+D2,dim_client,state spelled out,standardize,78,invalid states 78 -> 0
+D3,fact_portfolio_snapshot,return_ytd stored as percent text,convert,300,all 300 converted values reconcile to benchmark + alpha within 0.00006
+D4,dim_client,near-duplicate clients,quarantine,25,"2,500 clients remain = distinct clients in fees and snapshots"
+D5,fact_transactions,client_id with no matching client,quarantine,200,"200 distinct IDs; $10,888,495.37 kept in quarantine"
+D6,fact_transactions,negative shares on Buy rows,convert,835,every changed row reconciles to amount = shares x price; 0 negatives remain
+D7,dim_date,market holidays marked as trading days,standardize,47,NYSE full-day closures 2020-2024 (list in common.py)
+D8,dim_client,risk_profile blank,flag,75,"left blank (compliance record, not inferred)"
+D9,fact_portfolio_snapshot,aum = 1000 placeholder,flag,420,92 clients; not interpolated
+D9,fact_fees,aum_basis = 1000 placeholder,flag,386,386 of 386 match a flagged snapshot month
+D10,fact_portfolio_snapshot,YTD return > +100% or < -90%,flag,1475,"977 above +100%, 498 below -90%"
+D11,fact_transactions,Buy/Sell dated on a weekend or market holiday,flag,44241,dates not moved; cash movements not flagged
