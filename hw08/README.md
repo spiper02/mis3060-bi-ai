@@ -1,6 +1,6 @@
 # HW8: Wildcat Capital Insights, a multipage Streamlit app
 
-**Live app:** APP_URL
+**Live app:** https://wildcat-insights-spiper.streamlit.app/
 
 An interactive version of the Wildcat Capital work from Assignments 4–7. It answers three questions:
 - How big is the firm, and where did growth come from: markets or new money?
@@ -120,7 +120,7 @@ It flagged 11 items:
 | `.streamlit/config.toml`, `requirements.txt`, relative paths, data committed | ✓ |
 | No live AI calls; pre-generated, audited summary with provenance; disclaimer | ✓ |
 | Claude Code review of the package and tests, with changes recorded | ✓ above |
-| Deployed to Streamlit Community Cloud; URL in this README | APP_URL pending (Solomon) |
+| Deployed to Streamlit Community Cloud; URL in this README | ✓ https://wildcat-insights-spiper.streamlit.app/ |
 
 ## AI usage
 Claude drafted the specification, the package, the pages and the tests. I supplied the expected test values from my Assignment 6–7 reconciliations. A separate Claude Code session reviewed the package and the tests; the findings and my changes are listed above. The executive summary shown in the app is the audited HW7 summary.

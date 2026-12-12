@@ -31,5 +31,5 @@ Claude Desktop · Claude Code · Python · Power BI · Streamlit · GitHub
 | HW4 | Data Cleaning | ✓ Complete |
 | HW5 | Star Schema and Power BI | ✓ Complete |
 | HW6 | DAX Measure Library | ✓ Complete |
-| HW7 | Dashboard: Growth Drivers | Pending |
-| HW8 | Streamlit App: Wildcat Capital Insights | ✓ Complete |
+| HW7 | Dashboard: Growth Drivers | ✓ Complete |
+| HW8 | Streamlit App: Wildcat Capital Insights ([live app](https://wildcat-insights-spiper.streamlit.app/)) | ✓ Complete |
