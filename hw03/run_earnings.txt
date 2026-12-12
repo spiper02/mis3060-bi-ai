@@ -1,0 +1,23 @@
+Using the four most recent Item 2.02 filings made on or before 2026-09-30
+
+AAPL | Third quarter fiscal 2026 | Revenue: $109.4 billion | EPS: $2.02 | Net Income: $29,789 million
+AAPL | Second quarter fiscal 2026 | Revenue: $111.2 billion | EPS: $2.01 | Net Income: $29,578 million
+AAPL | First quarter fiscal 2026 | Revenue: $143.8 billion | EPS: $2.84 | Net Income: $42,097 million
+AAPL | Fourth quarter fiscal 2025 | Revenue: $102.5 billion | EPS: $1.85 | Net Income: $27,466 million
+MSFT | Fourth quarter fiscal 2026 | Revenue: $90.0 billion | EPS: $4.81 | Net Income: $35.8 billion
+MSFT | Third quarter fiscal 2026 | Revenue: $82.9 billion | EPS: $4.27 | Net Income: $31.8 billion
+MSFT | Second quarter fiscal 2026 | Revenue: $81.3 billion | EPS: $5.16 | Net Income: $38.5 billion
+MSFT | First quarter fiscal 2026 | Revenue: $77.7 billion | EPS: NOT_FOUND | Net Income: $27,747 million
+NVDA | Second quarter fiscal 2027 | Revenue: $96.2 billion | EPS: $2.46 | Net Income: $59,688 million
+NVDA | First quarter fiscal 2027 | Revenue: $81.6 billion | EPS: $2.39 | Net Income: $58,321 million
+NVDA | Fourth quarter fiscal 2026 | Revenue: $68.1 billion | EPS: $1.76 | Net Income: $42,960 million
+NVDA | Third quarter fiscal 2026 | Revenue: $57.0 billion | EPS: NOT_FOUND | Net Income: $31,910 million
+JPM | Second quarter 2026 | Revenue: $58.0 billion | EPS: $7.70 | Net Income: $21.2 billion
+JPM | First quarter 2026 | Revenue: $50.5 billion | EPS: $5.94 | Net Income: $16.5 billion
+JPM | Fourth quarter 2025 | Revenue: $46.8 billion | EPS: $4.63 | Net Income: $13.0 billion
+WMT | Second quarter fiscal 2027 | Revenue: $187.9 billion | EPS: $0.80 | Net Income: $6,366 million
+WMT | First quarter fiscal 2027 | Revenue: $177.8 billion | EPS: $0.67 | Net Income: $5,330 million
+WMT | Fourth quarter fiscal 2026 | Revenue: $190.7 billion | EPS: $0.53 | Net Income: $4,237 million
+WMT | Third quarter fiscal 2026 | Revenue: $179.5 billion | EPS: $0.77 | Net Income: $6,143 million
+
+Saved 19 rows to hw03\earnings_history.csv

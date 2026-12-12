@@ -1,0 +1,44 @@
+EXECUTIVE EVENTS RELATIVE TO THE NEAREST EARNINGS ANNOUNCEMENT
+
+AAPL:
+  2025-12-05  appointment Tim Cook (NOT_FOUND) -> after earnings, 36 days from earnings filed 2025-10-30
+  2026-01-02  appointment Ben Borders (Principal Accounting Officer) -> before earnings, 27 days from earnings filed 2026-01-29
+  2026-04-20  appointment John Ternus (Senior Vice President) -> before earnings, 10 days from earnings filed 2026-04-30
+
+MSFT:
+  2025-09-30  both        Carlos A. Rodriguez (member of the Board of Directors) -> before earnings, 29 days from earnings filed 2025-10-29
+  2026-05-14  appointment Carmine Di Sibio (NOT_FOUND) -> after earnings, 15 days from earnings filed 2026-04-29
+  2026-06-05  both        Reid Hoffman (member of the Board of Directors) -> after earnings, 37 days from earnings filed 2026-04-29
+
+NVDA:
+  2026-01-23  departure   Persis Drell (member of the Compensation Committee) -> before earnings, 33 days from earnings filed 2026-02-25
+  2026-04-27  departure   Donald Robertson (Vice President) -> before earnings, 23 days from earnings filed 2026-05-20
+  2026-04-27  appointment Scott Gawel (NOT_FOUND) -> before earnings, 23 days from earnings filed 2026-05-20
+  2026-05-08  appointment Suzanne Nora Johnson (member of the Board) -> before earnings, 12 days from earnings filed 2026-05-20
+  2026-07-02  departure   Ajay K. Puri (Executive Vice President) -> after earnings, 43 days from earnings filed 2026-05-20
+  2026-07-02  appointment Nicholas Parker (Executive Vice President) -> after earnings, 43 days from earnings filed 2026-05-20
+
+JPM:
+  2025-12-08  departure   Todd A. Combs (member of the Board of Directors) -> before earnings, 36 days from earnings filed 2026-01-13
+  2026-06-25  appointment Doug Petno (President) -> before earnings, 19 days from earnings filed 2026-07-14
+  2026-06-25  appointment Troy Rohrbaugh (President) -> before earnings, 19 days from earnings filed 2026-07-14
+  2026-06-25  departure   Marianne Lake (NOT_FOUND) -> before earnings, 19 days from earnings filed 2026-07-14
+
+WMT:
+  2025-10-22  appointment Dwayne Milum (Senior Vice President) -> before earnings, 29 days from earnings filed 2025-11-20
+  2025-10-22  appointment David Chojnowski (Senior Vice President) -> before earnings, 29 days from earnings filed 2025-11-20
+  2025-11-14  departure   Douglas McMillon (NOT_FOUND) -> same week, 6 days from earnings filed 2025-11-20
+  2025-11-14  appointment John R. Furner (NOT_FOUND) -> same week, 6 days from earnings filed 2025-11-20
+  2026-01-08  appointment Shishir Mehrotra (member of the Board) -> before earnings, 42 days from earnings filed 2026-02-19
+  2026-01-16  appointment David Guggina (Executive Vice President) -> before earnings, 34 days from earnings filed 2026-02-19
+  2026-01-16  appointment John Furner (President and Chief Executive Officer) -> before earnings, 34 days from earnings filed 2026-02-19
+  2026-01-16  departure   Kathryn McLay (Executive Vice President) -> before earnings, 34 days from earnings filed 2026-02-19
+  2026-01-16  appointment Christopher Nicholas (Executive Vice President) -> before earnings, 34 days from earnings filed 2026-02-19
+  2026-01-16  appointment Latriece Watkins (Executive Vice President) -> before earnings, 34 days from earnings filed 2026-02-19
+
+TOTAL ACROSS ALL FIVE COMPANIES
+  before earnings  19
+  after earnings   5
+  same week        2
+
+Saved 26 rows to corporate_events_timeline.csv

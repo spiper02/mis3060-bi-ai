@@ -1,0 +1,27 @@
+company,ticker,cik,filing_date,event_type,person_name,title,effective_date
+Apple Inc.,AAPL,0000320193,2025-12-05,appointment,Tim Cook,NOT_FOUND,NOT_FOUND
+Apple Inc.,AAPL,0000320193,2026-01-02,appointment,Ben Borders,Principal Accounting Officer,"January 1, 2026"
+Apple Inc.,AAPL,0000320193,2026-04-20,appointment,John Ternus,Senior Vice President,NOT_FOUND
+Microsoft Corporation,MSFT,0000789019,2025-09-30,both,Carlos A. Rodriguez,member of the Board of Directors,NOT_FOUND
+Microsoft Corporation,MSFT,0000789019,2026-05-14,appointment,Carmine Di Sibio,NOT_FOUND,"May 13, 2026"
+Microsoft Corporation,MSFT,0000789019,2026-06-05,both,Reid Hoffman,member of the Board of Directors,NOT_FOUND
+NVIDIA Corporation,NVDA,0001045810,2026-01-23,departure,Persis Drell,member of the Compensation Committee,immediately
+NVIDIA Corporation,NVDA,0001045810,2026-04-27,departure,Donald Robertson,Vice President,"May 4, 2026"
+NVIDIA Corporation,NVDA,0001045810,2026-04-27,appointment,Scott Gawel,NOT_FOUND,NOT_FOUND
+NVIDIA Corporation,NVDA,0001045810,2026-05-08,appointment,Suzanne Nora Johnson,member of the Board,"July 13, 2026"
+NVIDIA Corporation,NVDA,0001045810,2026-07-02,departure,Ajay K. Puri,Executive Vice President,NOT_FOUND
+NVIDIA Corporation,NVDA,0001045810,2026-07-02,appointment,Nicholas Parker,Executive Vice President,NOT_FOUND
+JPMorgan Chase & Co.,JPM,0000019617,2025-12-08,departure,Todd A. Combs,member of the Board of Directors,"December 7, 2025"
+JPMorgan Chase & Co.,JPM,0000019617,2026-06-25,appointment,Doug Petno,President,immediately
+JPMorgan Chase & Co.,JPM,0000019617,2026-06-25,appointment,Troy Rohrbaugh,President,immediately
+JPMorgan Chase & Co.,JPM,0000019617,2026-06-25,departure,Marianne Lake,NOT_FOUND,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2025-10-22,appointment,Dwayne Milum,Senior Vice President,"February 1, 2026"
+Walmart Inc.,WMT,0000104169,2025-10-22,appointment,David Chojnowski,Senior Vice President,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2025-11-14,departure,Douglas McMillon,NOT_FOUND,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2025-11-14,appointment,John R. Furner,NOT_FOUND,"February 1, 2026"
+Walmart Inc.,WMT,0000104169,2026-01-08,appointment,Shishir Mehrotra,member of the Board,"January 8, 2026"
+Walmart Inc.,WMT,0000104169,2026-01-16,appointment,David Guggina,Executive Vice President,"February 1, 2026"
+Walmart Inc.,WMT,0000104169,2026-01-16,appointment,John Furner,President and Chief Executive Officer,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2026-01-16,departure,Kathryn McLay,Executive Vice President,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2026-01-16,appointment,Christopher Nicholas,Executive Vice President,NOT_FOUND
+Walmart Inc.,WMT,0000104169,2026-01-16,appointment,Latriece Watkins,Executive Vice President,NOT_FOUND

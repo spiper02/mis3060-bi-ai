@@ -1,0 +1,33 @@
+Looking for Item 5.02 filings dated 2025-09-30 through 2026-09-30
+
+AAPL | 2025-12-05 | appointment | Tim Cook | NOT_FOUND
+AAPL | 2026-01-02 | appointment | Ben Borders | Principal Accounting Officer
+AAPL | 2026-04-20 | appointment | John Ternus | Senior Vice President
+MSFT | 2025-09-30 | both | Carlos A. Rodriguez | member of the Board of Directors
+MSFT | 2025-12-08 | Item 5.02 filing with no departure or appointment found (e.g. compensation only)
+MSFT | 2026-05-14 | appointment | Carmine Di Sibio | NOT_FOUND
+MSFT | 2026-06-05 | both | Reid Hoffman | member of the Board of Directors
+NVDA | 2026-01-23 | departure | Persis Drell | member of the Compensation Committee
+NVDA | 2026-03-06 | Item 5.02 filing with no departure or appointment found (e.g. compensation only)
+NVDA | 2026-04-27 | departure | Donald Robertson | Vice President
+NVDA | 2026-04-27 | appointment | Scott Gawel | NOT_FOUND
+NVDA | 2026-05-08 | appointment | Suzanne Nora Johnson | member of the Board
+NVDA | 2026-07-02 | departure | Ajay K. Puri | Executive Vice President
+NVDA | 2026-07-02 | appointment | Nicholas Parker | Executive Vice President
+JPM | 2025-12-08 | departure | Todd A. Combs | member of the Board of Directors
+JPM | 2026-01-22 | Item 5.02 filing with no departure or appointment found (e.g. compensation only)
+JPM | 2026-06-25 | appointment | Doug Petno | President
+JPM | 2026-06-25 | appointment | Troy Rohrbaugh | President
+JPM | 2026-06-25 | departure | Marianne Lake | NOT_FOUND
+WMT | 2025-10-22 | appointment | Dwayne Milum | Senior Vice President
+WMT | 2025-10-22 | appointment | David Chojnowski | Senior Vice President
+WMT | 2025-11-14 | departure | Douglas McMillon | NOT_FOUND
+WMT | 2025-11-14 | appointment | John R. Furner | NOT_FOUND
+WMT | 2026-01-08 | appointment | Shishir Mehrotra | member of the Board
+WMT | 2026-01-16 | appointment | David Guggina | Executive Vice President
+WMT | 2026-01-16 | appointment | John Furner | President and Chief Executive Officer
+WMT | 2026-01-16 | departure | Kathryn McLay | Executive Vice President
+WMT | 2026-01-16 | appointment | Christopher Nicholas | Executive Vice President
+WMT | 2026-01-16 | appointment | Latriece Watkins | Executive Vice President
+
+Saved 26 events to hw03\executive_events.csv

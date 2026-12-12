@@ -1,0 +1,6 @@
+AAPL: quarterly figures from Yahoo Finance (USD)
+
+Quarter ended 2026-09-30:  Revenue $114.48 billion  |  Net income $30.71 billion
+Quarter ended 2026-06-30:  Revenue $109.42 billion  |  Net income $29.79 billion
+Quarter ended 2026-03-31:  Revenue $111.18 billion  |  Net income $29.58 billion
+Quarter ended 2025-12-31:  Revenue $143.76 billion  |  Net income $42.10 billion
