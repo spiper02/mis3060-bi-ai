@@ -3,8 +3,8 @@
 # MIS3060 Business Intelligence with AI
 Villanova School of Business — Fall 2026
 
-**Student:** [Solomon Piper]
-**GitHub:** [spiper02]
+**Student:** Solomon Piper
+**GitHub:** spiper02
 
 ## About This Repository
 This repository contains all lab exercises, homework assignments, and project
@@ -26,5 +26,10 @@ Claude Desktop · Claude Code · Python · Power BI · Streamlit · GitHub
 | Assignment | Topic | Status |
 |---|---|---|
 | HW1 | Prompt Engineering | ✓ Complete |
-| HW2 | EDA Script | Pending |
-| ... | ... | ... |
+| HW2 | EDA Script | ✓ Complete |
+| HW3 | Data Ingestion | ✓ Complete |
+| HW4 | Data Cleaning | ✓ Complete |
+| HW5 | Star Schema and Power BI | ✓ Complete |
+| HW6 | DAX Measure Library | ✓ Complete |
+| HW7 | Dashboard: Growth Drivers | Pending |
+| HW8 | Streamlit App: Wildcat Capital Insights | ✓ Complete |
