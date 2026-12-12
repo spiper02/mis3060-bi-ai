@@ -1,0 +1,63 @@
+stage,table,rule,checked,failing
+raw,dim_advisor,region in allowed list,25,0
+raw,dim_advisor,"years_experience within [0, 50]",25,0
+raw,dim_client,state in allowed list,2525,78
+raw,dim_client,risk_profile in allowed list,2449,0
+raw,dim_client,client_tier in allowed list,2525,0
+raw,dim_client,primary_account_type in allowed list,2525,0
+raw,dim_client,"age within [18, 110]",2525,0
+raw,dim_client,"initial_aum within [0.01, None]",2525,0
+raw,dim_client,not a near-duplicate of another client,2525,25
+raw,dim_date,"quarter within [1, 4]",1827,0
+raw,dim_date,"month within [1, 12]",1827,0
+raw,dim_date,"week_of_year within [1, 53]",1827,0
+raw,dim_date,is_trading_day = 0 on weekends,1827,0
+raw,dim_date,is_trading_day = 0 on NYSE holidays,47,47
+raw,dim_security,asset_class in allowed list,500,0
+raw,dim_security,"expense_ratio_bps within [0, 300]",219,0
+raw,fact_fees,fee_type in allowed list,122197,0
+raw,fact_fees,"aum_basis within [0.01, None]",122197,0
+raw,fact_fees,"bps_charged within [0, 200]",122197,0
+raw,fact_fees,"amount within [0.01, None]",122197,0
+raw,fact_portfolio_snapshot,account_type in allowed list,129547,0
+raw,fact_portfolio_snapshot,"month within [1, 12]",129547,0
+raw,fact_portfolio_snapshot,"aum within [0.01, None]",129547,0
+raw,fact_portfolio_snapshot,"return_ytd within [-0.9, 1.0]",129547,1475
+raw,fact_portfolio_snapshot,"benchmark_return_ytd within [-0.9, 1.0]",129547,0
+raw,fact_portfolio_snapshot,"cash_pct within [0, 1]",129547,0
+raw,fact_transactions,txn_type in allowed list,298772,0
+raw,fact_transactions,"price within [0.01, None]",197175,0
+raw,fact_transactions,"amount within [0.01, None]",298772,0
+raw,fact_transactions,shares > 0 on trades (sign rule),197175,836
+raw,fact_transactions,security/shares/price blank on cash rows,101597,0
+clean,dim_advisor,region in allowed list,25,0
+clean,dim_advisor,"years_experience within [0, 50]",25,0
+clean,dim_client,state in allowed list,2500,0
+clean,dim_client,risk_profile in allowed list,2425,0
+clean,dim_client,client_tier in allowed list,2500,0
+clean,dim_client,primary_account_type in allowed list,2500,0
+clean,dim_client,"age within [18, 110]",2500,0
+clean,dim_client,"initial_aum within [0.01, None]",2500,0
+clean,dim_client,not a near-duplicate of another client,2500,0
+clean,dim_date,"quarter within [1, 4]",1827,0
+clean,dim_date,"month within [1, 12]",1827,0
+clean,dim_date,"week_of_year within [1, 53]",1827,0
+clean,dim_date,is_trading_day = 0 on weekends,1827,0
+clean,dim_date,is_trading_day = 0 on NYSE holidays,47,0
+clean,dim_security,asset_class in allowed list,500,0
+clean,dim_security,"expense_ratio_bps within [0, 300]",219,0
+clean,fact_fees,fee_type in allowed list,122197,0
+clean,fact_fees,"aum_basis within [0.01, None]",122197,0
+clean,fact_fees,"bps_charged within [0, 200]",122197,0
+clean,fact_fees,"amount within [0.01, None]",122197,0
+clean,fact_portfolio_snapshot,account_type in allowed list,129547,0
+clean,fact_portfolio_snapshot,"month within [1, 12]",129547,0
+clean,fact_portfolio_snapshot,"aum within [0.01, None]",129547,0
+clean,fact_portfolio_snapshot,"return_ytd within [-0.9, 1.0]",129547,1475
+clean,fact_portfolio_snapshot,"benchmark_return_ytd within [-0.9, 1.0]",129547,0
+clean,fact_portfolio_snapshot,"cash_pct within [0, 1]",129547,0
+clean,fact_transactions,txn_type in allowed list,298572,0
+clean,fact_transactions,"price within [0.01, None]",197044,0
+clean,fact_transactions,"amount within [0.01, None]",298572,0
+clean,fact_transactions,shares > 0 on trades (sign rule),197044,0
+clean,fact_transactions,security/shares/price blank on cash rows,101528,0
