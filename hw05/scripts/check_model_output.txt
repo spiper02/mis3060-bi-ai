@@ -1,0 +1,37 @@
+1. ROW COUNTS AND PRIMARY KEYS
+  dim_advisor               rows       25 (handout       25) | PK advisor_id   unique=True blanks=0
+  dim_benchmark             rows        8 (handout        8) | PK benchmark_id unique=True blanks=0
+  dim_client                rows    2,500 (handout    2,500) | PK client_id    unique=True blanks=0
+  dim_date                  rows    1,827 (handout    1,827) | PK date_id      unique=True blanks=0
+  dim_security              rows      500 (handout      500) | PK security_id  unique=True blanks=0
+  fact_fees                 rows  122,197 (handout  122,197) | PK fee_id       unique=True blanks=0
+  fact_portfolio_snapshot   rows  129,547 (handout  129,547) | PK snapshot_id  unique=True blanks=0
+  fact_transactions         rows  298,572 (handout  298,572) | PK txn_id       unique=True blanks=0
+  dim_date[date] (join column) unique=True
+
+2. GRAIN (each fact unique at its stated grain)
+  fact_fees                 one row per client_id x fee_date: duplicates=0
+  fact_portfolio_snapshot   one row per client_id x snapshot_date: duplicates=0
+  fact_transactions         txn_id (event ID); no event booked twice on client_id x txn_date x txn_type x security_id x shares x amount: duplicates=0
+
+3. FOREIGN KEYS (HW4 check_referential_integrity)
+  fact_transactions.client_id -> dim_client.client_id: match 100.00%, orphans 0, null keys 0
+  fact_transactions.advisor_id -> dim_advisor.advisor_id: match 100.00%, orphans 0, null keys 0
+  fact_transactions.security_id -> dim_security.security_id: match 100.00%, orphans 0, null keys 101,528 | blank on: {'Deposit': 35956, 'Advisory Fee': 35742, 'Withdrawal': 29830}
+  fact_transactions.txn_date -> dim_date.date: match 100.00%, orphans 0, null keys 0
+  fact_fees.client_id -> dim_client.client_id: match 100.00%, orphans 0, null keys 0
+  fact_fees.advisor_id -> dim_advisor.advisor_id: match 100.00%, orphans 0, null keys 0
+  fact_fees.fee_date -> dim_date.date: match 100.00%, orphans 0, null keys 0
+  fact_portfolio_snapshot.client_id -> dim_client.client_id: match 100.00%, orphans 0, null keys 0
+  fact_portfolio_snapshot.advisor_id -> dim_advisor.advisor_id: match 100.00%, orphans 0, null keys 0
+  fact_portfolio_snapshot.benchmark_id -> dim_benchmark.benchmark_id: match 100.00%, orphans 0, null keys 0
+  fact_portfolio_snapshot.snapshot_date -> dim_date.date: match 100.00%, orphans 0, null keys 0
+  dim_client.advisor_id -> dim_advisor.advisor_id: match 100.00%, orphans 0, null keys 0
+  dim_security.benchmark_id -> dim_benchmark.benchmark_id: match 100.00%, orphans 0, null keys 0
+
+4. CONSISTENCY OF THE TWO PATHS TO dim_advisor
+  fact_fees: rows where fact advisor_id != client's advisor in dim_client = 0
+  fact_portfolio_snapshot: rows where fact advisor_id != client's advisor in dim_client = 0
+  fact_transactions: rows where fact advisor_id != client's advisor in dim_client = 0
+
+ALL CHECKS PASSED
