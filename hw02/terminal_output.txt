@@ -1,0 +1,127 @@
+Loaded data/raw/fact_transactions.csv
+
+======================================================================
+2. SHAPE
+======================================================================
+Rows: 298,772   Columns: 9   Shape: (298772, 9)
+
+======================================================================
+3. COLUMNS AND DATA TYPES
+======================================================================
+txn_id          int64
+client_id       int64
+advisor_id      int64
+security_id     float64
+txn_date        str
+txn_type        str
+shares          float64
+price           float64
+amount          float64
+
+======================================================================
+4. MISSING VALUES PER COLUMN
+======================================================================
+txn_id          0
+client_id       0
+advisor_id      0
+security_id     101,597
+txn_date        0
+txn_type        0
+shares          101,597
+price           101,597
+amount          0
+
+======================================================================
+5. DESCRIPTIVE STATISTICS (NUMERIC COLUMNS)
+======================================================================
+                 count       mean       std     min       25%     median        75%        max
+txn_id      298,772.00 149,386.50 86,248.19    1.00 74,693.75 149,386.50 224,079.25 298,772.00
+client_id   298,772.00   1,249.66    722.72    1.00    625.00   1,246.00   1,873.00   3,192.00
+advisor_id  298,772.00      12.80      7.27    1.00      6.00      13.00      19.00      25.00
+security_id 197,175.00     249.32    144.27    1.00    125.00     248.00     375.00     500.00
+shares      197,175.00     247.77    147.69 -499.63    123.53     248.77     373.83     500.00
+price       197,175.00     255.13    141.53   10.00    132.76     255.09     377.93     500.00
+amount      298,772.00  54,075.17 50,494.32   13.33 12,078.93  41,220.49  81,827.01 249,302.33
+
+======================================================================
+6. TRANSACTION TYPES (MOST TO LEAST FREQUENT)
+======================================================================
+Buy               83,556    27.97%
+Sell              59,755    20.00%
+Dividend          53,864    18.03%
+Deposit           35,981    12.04%
+Advisory Fee      35,766    11.97%
+Withdrawal        29,850     9.99%
+Unique transaction types: 6
+
+======================================================================
+7. UNIQUE ENTITIES
+======================================================================
+Clients:    2,700
+Advisors:   25
+Securities: 500  (blank security_id ignored)
+
+======================================================================
+8. DATE RANGE
+======================================================================
+txn_date data type: str
+Earliest txn_date: 2020-01-01
+Latest txn_date:   2024-12-30
+
+======================================================================
+9. DUPLICATE txn_id CHECK
+======================================================================
+Rows whose txn_id appears more than once: 0
+
+======================================================================
+10. AMOUNT DISTRIBUTION
+======================================================================
+Mean amount:     $54,075.17
+Median amount:   $41,220.49
+Skewness:        1.15 (right-skewed)
+
+======================================================================
+11. AMOUNT BY TRANSACTION TYPE (SORTED BY MEAN, DESCENDING)
+======================================================================
+              count      mean    median
+txn_type                               
+Dividend      53864 64,077.30 48,805.60
+Buy           83556 63,738.49 47,893.58
+Sell          59755 63,635.55 48,080.16
+Deposit       35981 50,588.07 50,760.33
+Withdrawal    29850 49,997.34 49,843.42
+Advisory Fee  35766  7,375.17    859.12
+
+======================================================================
+12. CORRELATION MATRIX: shares, price, amount
+======================================================================
+        shares  price  amount
+shares    1.00   0.00    0.65
+price     0.00   1.00    0.64
+amount    0.65   0.64    1.00
+
+Three strongest correlations (by absolute value):
+  1. shares - amount: 0.65
+  2. price - amount: 0.64
+  3. shares - price: 0.00
+
+======================================================================
+13. SHARES BY TRANSACTION TYPE (MIN, MAX, NEGATIVE COUNT)
+======================================================================
+                   min       max  negative_count
+txn_type                                        
+Advisory Fee no shares no shares               0
+Buy          -499.6323  499.9973             836
+Deposit      no shares no shares               0
+Dividend        1.0024  499.9981               0
+Sell            1.0030  499.9961               0
+Withdrawal   no shares no shares               0
+Total rows with negative shares: 836
+
+Shape check passed: (298772, 9) matches the expected (298772, 9).
+
+Saved files:
+  hw02/hw02_profile.txt
+  hw02/charts/hist_amount.png
+  hw02/charts/box_amount_by_type.png
+  hw02/charts/scatter_shares_amount.png
