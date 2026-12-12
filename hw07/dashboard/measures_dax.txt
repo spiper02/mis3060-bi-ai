@@ -1,0 +1,179 @@
+// HW7 measures as built in dashboard/hw07.pbix (exported with INFO.VIEW.MEASURES; full list incl. HW6 and ICE measures in measures_in_model.txt)
+// The waterfall's category axis is the disconnected calculated table 'Growth Component'[Component] (Net Flows, Market Change); the waterfall adds the Total.
+
+Market Change = ( [Ending AUM] - [Ending AUM LY] ) - [Net Flows]
+
+AUM Change = [Ending AUM] - [Ending AUM LY]
+
+Flow Share of Growth = DIVIDE ( [Net Flows], [AUM Change] )
+
+Growth Component Value =
+SWITCH (
+    SELECTEDVALUE ( 'Growth Component'[Component] ),
+    "Net Flows", [Net Flows],
+    "Market Change", [Market Change],
+    [Net Flows] + [Market Change])
+
+Insight Title =
+VAR Yr     = SELECTEDVALUE ( dim_date[year] )
+VAR LY     = [Ending AUM LY]
+VAR Chg    = [Ending AUM] - LY
+VAR Flows  = [Net Flows]
+VAR Mkt    = [Market Change]
+VAR MktLed = ABS ( Mkt ) >= ABS ( Flows )
+VAR Share  = DIVIDE ( IF ( MktLed, Mkt, Flows ), Chg )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Yr ) || ISBLANK ( LY ),
+            "Select a single year (2021–2024)",
+        Chg >= 0,
+            IF ( MktLed, "Market change", "Net new money" ) & " drove "
+                & FORMAT ( Share, "0%" ) & " of " & Yr & "'s "
+                & FORMAT ( Chg / 1e9, "$0.00" ) & "B AUM growth",
+        "AUM fell " & FORMAT ( -Chg / 1e9, "$0.00" ) & "B in " & Yr
+            & ": market change " & FORMAT ( Mkt / 1e9, "$0.00" ) & "B, net flows +"
+            & FORMAT ( Flows / 1e6, "$0" ) & "M"
+    )
+
+Insight Title Firm =
+CALCULATE (
+    [Insight Title],
+    REMOVEFILTERS ( dim_client[client_tier] ),
+    REMOVEFILTERS ( dim_advisor[region] )
+)
+
+Tier Bars Title =
+VAR Yr      = SELECTEDVALUE ( dim_date[year] )
+VAR Chg     = [AUM Change]
+VAR TopTier = MAXX ( TOPN ( 1, VALUES ( dim_client[client_tier] ), [AUM Change], DESC ), dim_client[client_tier] )
+VAR TopVal  = MAXX ( VALUES ( dim_client[client_tier] ), [AUM Change] )
+RETURN
+    IF (
+        ISBLANK ( Yr ),
+        "Select a single year",
+        TopTier & IF ( TopVal > 0, " added the most AUM in ", " lost the least AUM in " ) & Yr
+            & IF (
+                Chg > 0,
+                "; net flows were " & FORMAT ( [Flow Share of Growth], "0%" ) & " of total growth",
+                "; firm AUM fell " & FORMAT ( -Chg / 1e6, "$#,0" ) & "M"
+            )
+    )
+
+Region Bars Title =
+VAR Yr        = SELECTEDVALUE ( dim_date[year] )
+VAR TopRegion = MAXX ( TOPN ( 1, VALUES ( dim_advisor[region] ), [AUM Change], DESC ), dim_advisor[region] )
+VAR TopVal    = MAXX ( VALUES ( dim_advisor[region] ), [AUM Change] )
+VAR N         = COUNTROWS ( VALUES ( dim_advisor[region] ) )
+VAR MktLed    = COUNTROWS ( FILTER ( VALUES ( dim_advisor[region] ), ABS ( [Market Change] ) >= ABS ( [Net Flows] ) ) )
+RETURN
+    IF (
+        ISBLANK ( Yr ),
+        "Select a single year",
+        TopRegion & IF ( TopVal > 0, " added the most AUM in ", " lost the least AUM in " ) & Yr
+            & "; market change outweighed net flows in " & MktLed & " of " & N & " regions"
+    )
+
+Segment Subtitle =
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " clients — "
+    & SELECTEDVALUE ( dim_date[year], "all years" ) & " segment detail"
+
+Trend Title =
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " AUM by month, "
+    & SELECTEDVALUE ( dim_date[year] ) & " vs " & ( SELECTEDVALUE ( dim_date[year] ) - 1 )
+
+Alt KPIs =
+"KPI table for " & SELECTEDVALUE ( dim_date[Year], "all years" ) & ": ending AUM "
+    & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" ) & " billion, up " & FORMAT ( [AUM YoY %], "0.0%" )
+    & "; net flows " & FORMAT ( [Net Flows] / 1e6, "$#,0.0" ) & " million; market change "
+    & FORMAT ( [Market Change] / 1e9, "$#,0.00" ) & " billion; organic growth " & FORMAT ( [Organic Growth Rate], "0.00%" ) & "."
+
+Alt Ending AUM =
+		"Card: Ending AUM " & FORMAT(
+			[Ending AUM] / 1e9,
+			"$0.00"
+		) & "B at the end of "
+		& SELECTEDVALUE(dim_date[year]) & ", " & FORMAT(
+			[AUM YoY %],
+			"+0.0%;-0.0%"
+		)
+		& " versus the prior year."
+
+Alt Net Flows =
+		"Card: Net flows of " & FORMAT(
+			[Net Flows] / 1e6,
+			"$#,0.0"
+		) & "M in "
+		& SELECTEDVALUE(dim_date[year]) & " (deposits minus withdrawals)."
+
+Alt Market Change =
+"Card: Market change of " & FORMAT ( [Market Change] / 1e9, "$0.00" ) & "B in "
+    & SELECTEDVALUE ( dim_date[year] ) & ", the AUM change not explained by net flows."
+
+Alt Organic Growth =
+		"Card: Organic growth rate of " & FORMAT(
+			[Organic Growth Rate],
+			"0.00%"
+		) & " in "
+		& SELECTEDVALUE(dim_date[year]) & ", net flows as a share of prior-year ending AUM."
+
+Alt Waterfall =
+		"Waterfall chart of " & SELECTEDVALUE(dim_date[year]) & " AUM change: net flows "
+		& FORMAT(
+			[Net Flows] / 1e6,
+			"$#,0.0"
+		) & "M plus market change "
+		& FORMAT(
+			[Market Change] / 1e6,
+			"$#,0.0"
+		) & "M equals a total change of "
+		& FORMAT(
+			[AUM Change] / 1e6,
+			"$#,0.0"
+		) & "M."
+
+Alt Tier Bars =
+		"Clustered bar chart of " & SELECTEDVALUE(dim_date[year])
+		& " net flows and market change by client tier, largest AUM change first. "
+		& CONCATENATEX(
+			VALUES(dim_client[client_tier]),
+			dim_client[client_tier] & ": net flows " & FORMAT(
+				[Net Flows] / 1e6,
+				"$#,0.0"
+			)
+			& "M, market change " & FORMAT(
+				[Market Change] / 1e6,
+				"$#,0.0"
+			) & "M",
+			"; ",
+			[AUM Change],
+			DESC
+		) & "."
+
+Alt Region Bars =
+		"Clustered bar chart of " & SELECTEDVALUE(dim_date[year])
+		& " net flows and market change by advisor region, largest AUM change first. "
+		& CONCATENATEX(
+			VALUES(dim_advisor[region]),
+			dim_advisor[region] & ": net flows " & FORMAT(
+				[Net Flows] / 1e6,
+				"$#,0.0"
+			)
+			& "M, market change " & FORMAT(
+				[Market Change] / 1e6,
+				"$#,0.0"
+			) & "M",
+			"; ",
+			[AUM Change],
+			DESC
+		) & "."
+
+Alt Segment Cards =
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " segment: ending AUM " & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" )
+    & " billion, " & FORMAT ( [Ending Clients], "#,0" ) & " clients, average " & FORMAT ( [Avg AUM per Client] / 1e6, "$#,0.00" )
+    & " million, fee yield " & FORMAT ( [Fee Yield (bps)], "0.0" ) & " bps, alpha " & FORMAT ( [AUM-Weighted Alpha], "0.00%" )
+    & " (" & [Alpha Signal] & ")."
+
+Alt Segment Trend =
+"Line chart of " & SELECTEDVALUE ( dim_client[client_tier], "all tiers" ) & " ending AUM by month versus the prior year; latest "
+    & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" ) & " billion vs " & FORMAT ( [Ending AUM LY] / 1e9, "$#,0.00" ) & " billion a year earlier."

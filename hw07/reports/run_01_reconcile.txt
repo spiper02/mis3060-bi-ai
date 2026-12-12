@@ -1,0 +1,4 @@
+Reconciliation: 45 rows, 45 match, 0 do not (0 present on only one side)
+
+EXTRACT CHECK (growth_extract.csv 2024 rows vs. kpi slices)
+  all 2024 tier, region and firm totals match

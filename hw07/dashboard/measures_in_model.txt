@@ -1,0 +1,251 @@
+[Name]	[Expression]
+Total Fees	sum(fact_fees[amount])
+Fee Charges	COUNTROWS(fact_fees)
+Fee-Paying Clients	DISTINCTCOUNT(fact_fees[client_id])
+Largest Fee	max(fact_fees[amount])
+Transaction Count	COUNTROWS(fact_transactions)
+Snapshot Rows	countrows(fact_portfolio_snapshot)
+Avg Fee per Charge	DIVIDE( [Total Fees], [Fee Charges])
+Effective Fee Rate (bps)	DIVIDE([Total Fees]*12*10000, sum(fact_fees[aum_basis]))
+Perf Fee Share	DIVIDE(CALCULATE([Total Fees], fact_fees[fee_type] = "Performance"), [Total Fees])
+Avg Fees per Client	DIVIDE([Total Fees], [Fee-Paying Clients])
+AUM-Weighted Alpha	
+VAR LastSnap =
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+RETURN
+    CALCULATE (
+        DIVIDE (
+            SUMX ( fact_portfolio_snapshot, fact_portfolio_snapshot[aum] * fact_portfolio_snapshot[active_alpha_ytd] ),
+            SUM ( fact_portfolio_snapshot[aum] )
+        ),
+        LastSnap,
+        fact_portfolio_snapshot[is_return_suspect] <> 1
+    )
+Est. ETF Expense on Buys	CALCULATE(sumx(fact_transactions, fact_transactions[amount]*RELATED(dim_security[expense_ratio_bps])/10000), fact_transactions[txn_type]="Buy")
+Deposit	CALCULATE(sum(fact_transactions[amount]), fact_transactions[txn_type]="Deposit")
+Withdraws	CALCULATE(sum(fact_transactions[amount]), fact_transactions[txn_type]="Withdrawal")
+Net Flows	[Deposit] - [Withdraws]
+% of Firm Fees	DIVIDE([Total Fees], CALCULATE([Total Fees], REMOVEFILTERS(dim_advisor)))
+New Clients	CALCULATE(countrows(dim_client), USERELATIONSHIP(dim_client[client_since], dim_date[date]))
+Fee Rate Gap vs Firm (bps)	
+VAR AdvisorRate = [Effective Fee Rate (bps)]
+VAR FirmRate = CALCULATE([Effective Fee Rate (bps)], REMOVEFILTERS(dim_advisor))
+RETURN
+AdvisorRate - FirmRate
+Fee Rate Band	
+VAR r = [Effective Fee Rate (bps)]
+RETURN SWITCH(TRUE(), ISBLANK(r), BLANK(), r>=80, "Premium", r>=50, "Standard", "Institutional")
+Advisor Fee Rank	if (HASONEVALUE(dim_advisor[advisor_id]), RANKX(ALL(dim_advisor), [Total Fees]))
+Region Fees	
+    CALCULATE ( [Total Fees], ALLEXCEPT ( dim_advisor, dim_advisor[region] ) )
+Fees from $100K+ Clients	
+CALCULATE ( [Total Fees],
+    FILTER ( VALUES ( dim_client[client_id] ), [Total Fees] > 100000 ) )
+Top 5 Advisor Fees	
+    CALCULATE ( [Total Fees], TOPN ( 5, ALL ( dim_advisor ), [Total Fees] ) )
+Fees YTD	TOTALYTD ( [Total Fees], dim_date[date] )
+Fees LY	
+    CALCULATE ( [Total Fees], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+Fees YoY %	DIVIDE ( [Total Fees] - [Fees LY], [Fees LY] )
+Fees PM	
+    CALCULATE ( [Total Fees], DATEADD ( dim_date[date], -1, MONTH ) )
+Ending AUM	
+CALCULATE ( SUM ( fact_portfolio_snapshot[aum] ),
+    LASTNONBLANK ( dim_date[date],
+        CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) ) )
+Fee Share %	DIVIDE([Total Fees], CALCULATE([Total Fees], REMOVEFILTERS(fact_fees[fee_type])))
+Firm Fee Rate (bps)	CALCULATE([Effective Fee Rate (bps)], all(dim_advisor))
+Ending AUM LY	CALCULATE ( [Ending AUM], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+AUM YoY %	DIVIDE ( [Ending AUM] - [Ending AUM LY], [Ending AUM LY] )
+Ending Clients	
+CALCULATE ( DISTINCTCOUNT ( fact_portfolio_snapshot[client_id] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) ) )
+
+Market Change	( [Ending AUM] - [Ending AUM LY] ) - [Net Flows]
+Avg AUM per Client	DIVIDE ( [Ending AUM], [Ending Clients] )
+Fee Yield (bps)	
+DIVIDE (
+    [Total Fees] * 12 * 10000,
+    SUM ( fact_portfolio_snapshot[aum] )
+)
+Organic Growth Rate	DIVIDE ( [Net Flows], [Ending AUM LY] )
+Alpha Signal	
+VAR a = [AUM-Weighted Alpha]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( a ), BLANK (),
+        a >= 0.02, "Outperforming",
+        a <= -0.02, "Lagging",
+        "In line"
+    )
+Top 10 Client Share	
+VAR LastSnap =
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+VAR TopClients =
+    CALCULATETABLE (
+        TOPN ( 10, VALUES ( dim_client[client_id] ), [Ending AUM], DESC, dim_client[client_id], ASC ),
+        LastSnap
+    )
+VAR Top10AUM =
+    CALCULATE ( [Ending AUM], LastSnap, KEEPFILTERS ( TopClients ) )
+VAR TotalAUM =
+    CALCULATE ( [Ending AUM], LastSnap )
+RETURN
+    DIVIDE ( Top10AUM, TotalAUM )
+AUM Change	[Ending AUM] - [Ending AUM LY]
+Flow Share of Growth	DIVIDE ( [Net Flows], [AUM Change] )
+Growth Component Value	
+SWITCH (
+    SELECTEDVALUE ( 'Growth Component'[Component] ),
+    "Net Flows", [Net Flows],
+    "Market Change", [Market Change],
+    [Net Flows] + [Market Change])
+Insight Title	
+VAR Yr     = SELECTEDVALUE ( dim_date[year] )
+VAR LY     = [Ending AUM LY]
+VAR Chg    = [Ending AUM] - LY
+VAR Flows  = [Net Flows]
+VAR Mkt    = [Market Change]
+VAR MktLed = ABS ( Mkt ) >= ABS ( Flows )
+VAR Share  = DIVIDE ( IF ( MktLed, Mkt, Flows ), Chg )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Yr ) || ISBLANK ( LY ),
+            "Select a single year (2021–2024)",
+        Chg >= 0,
+            IF ( MktLed, "Market change", "Net new money" ) & " drove "
+                & FORMAT ( Share, "0%" ) & " of " & Yr & "'s "
+                & FORMAT ( Chg / 1e9, "$0.00" ) & "B AUM growth",
+        "AUM fell " & FORMAT ( -Chg / 1e9, "$0.00" ) & "B in " & Yr
+            & ": market change " & FORMAT ( Mkt / 1e9, "$0.00" ) & "B, net flows +"
+            & FORMAT ( Flows / 1e6, "$0" ) & "M"
+    )
+Tier Bars Title	
+VAR Yr      = SELECTEDVALUE ( dim_date[year] )
+VAR Chg     = [AUM Change]
+VAR TopTier = MAXX ( TOPN ( 1, VALUES ( dim_client[client_tier] ), [AUM Change], DESC ), dim_client[client_tier] )
+VAR TopVal  = MAXX ( VALUES ( dim_client[client_tier] ), [AUM Change] )
+RETURN
+    IF (
+        ISBLANK ( Yr ),
+        "Select a single year",
+        TopTier & IF ( TopVal > 0, " added the most AUM in ", " lost the least AUM in " ) & Yr
+            & IF (
+                Chg > 0,
+                "; net flows were " & FORMAT ( [Flow Share of Growth], "0%" ) & " of total growth",
+                "; firm AUM fell " & FORMAT ( -Chg / 1e6, "$#,0" ) & "M"
+            )
+    )
+Region Bars Title	
+VAR Yr        = SELECTEDVALUE ( dim_date[year] )
+VAR TopRegion = MAXX ( TOPN ( 1, VALUES ( dim_advisor[region] ), [AUM Change], DESC ), dim_advisor[region] )
+VAR TopVal    = MAXX ( VALUES ( dim_advisor[region] ), [AUM Change] )
+VAR N         = COUNTROWS ( VALUES ( dim_advisor[region] ) )
+VAR MktLed    = COUNTROWS ( FILTER ( VALUES ( dim_advisor[region] ), ABS ( [Market Change] ) >= ABS ( [Net Flows] ) ) )
+RETURN
+    IF (
+        ISBLANK ( Yr ),
+        "Select a single year",
+        TopRegion & IF ( TopVal > 0, " added the most AUM in ", " lost the least AUM in " ) & Yr
+            & "; market change outweighed net flows in " & MktLed & " of " & N & " regions"
+    )
+Alt Ending AUM	
+		"Card: Ending AUM " & FORMAT(
+			[Ending AUM] / 1e9,
+			"$0.00"
+		) & "B at the end of "
+		& SELECTEDVALUE(dim_date[year]) & ", " & FORMAT(
+			[AUM YoY %],
+			"+0.0%;-0.0%"
+		)
+		& " versus the prior year."
+Alt Net Flows	
+		"Card: Net flows of " & FORMAT(
+			[Net Flows] / 1e6,
+			"$#,0.0"
+		) & "M in "
+		& SELECTEDVALUE(dim_date[year]) & " (deposits minus withdrawals)."
+Alt Market Change	
+"Card: Market change of " & FORMAT ( [Market Change] / 1e9, "$0.00" ) & "B in "
+    & SELECTEDVALUE ( dim_date[year] ) & ", the AUM change not explained by net flows."
+Alt Organic Growth	
+		"Card: Organic growth rate of " & FORMAT(
+			[Organic Growth Rate],
+			"0.00%"
+		) & " in "
+		& SELECTEDVALUE(dim_date[year]) & ", net flows as a share of prior-year ending AUM."
+Alt Waterfall	
+		"Waterfall chart of " & SELECTEDVALUE(dim_date[year]) & " AUM change: net flows "
+		& FORMAT(
+			[Net Flows] / 1e6,
+			"$#,0.0"
+		) & "M plus market change "
+		& FORMAT(
+			[Market Change] / 1e6,
+			"$#,0.0"
+		) & "M equals a total change of "
+		& FORMAT(
+			[AUM Change] / 1e6,
+			"$#,0.0"
+		) & "M."
+Alt Tier Bars	
+		"Clustered bar chart of " & SELECTEDVALUE(dim_date[year])
+		& " net flows and market change by client tier, largest AUM change first. "
+		& CONCATENATEX(
+			VALUES(dim_client[client_tier]),
+			dim_client[client_tier] & ": net flows " & FORMAT(
+				[Net Flows] / 1e6,
+				"$#,0.0"
+			)
+			& "M, market change " & FORMAT(
+				[Market Change] / 1e6,
+				"$#,0.0"
+			) & "M",
+			"; ",
+			[AUM Change],
+			DESC
+		) & "."
+Alt Region Bars	
+		"Clustered bar chart of " & SELECTEDVALUE(dim_date[year])
+		& " net flows and market change by advisor region, largest AUM change first. "
+		& CONCATENATEX(
+			VALUES(dim_advisor[region]),
+			dim_advisor[region] & ": net flows " & FORMAT(
+				[Net Flows] / 1e6,
+				"$#,0.0"
+			)
+			& "M, market change " & FORMAT(
+				[Market Change] / 1e6,
+				"$#,0.0"
+			) & "M",
+			"; ",
+			[AUM Change],
+			DESC
+		) & "."
+Insight Title Firm	
+CALCULATE (
+    [Insight Title],
+    REMOVEFILTERS ( dim_client[client_tier] ),
+    REMOVEFILTERS ( dim_advisor[region] )
+)
+Segment Subtitle	
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " clients — "
+    & SELECTEDVALUE ( dim_date[year], "all years" ) & " segment detail"
+Trend Title	
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " AUM by month, "
+    & SELECTEDVALUE ( dim_date[year] ) & " vs " & ( SELECTEDVALUE ( dim_date[year] ) - 1 )
+Alt KPIs	
+"KPI table for " & SELECTEDVALUE ( dim_date[Year], "all years" ) & ": ending AUM "
+    & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" ) & " billion, up " & FORMAT ( [AUM YoY %], "0.0%" )
+    & "; net flows " & FORMAT ( [Net Flows] / 1e6, "$#,0.0" ) & " million; market change "
+    & FORMAT ( [Market Change] / 1e9, "$#,0.00" ) & " billion; organic growth " & FORMAT ( [Organic Growth Rate], "0.00%" ) & "."
+Alt Segment Cards	
+SELECTEDVALUE ( dim_client[client_tier], "All tiers" ) & " segment: ending AUM " & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" )
+    & " billion, " & FORMAT ( [Ending Clients], "#,0" ) & " clients, average " & FORMAT ( [Avg AUM per Client] / 1e6, "$#,0.00" )
+    & " million, fee yield " & FORMAT ( [Fee Yield (bps)], "0.0" ) & " bps, alpha " & FORMAT ( [AUM-Weighted Alpha], "0.00%" )
+    & " (" & [Alpha Signal] & ")."
+Alt Segment Trend	
+"Line chart of " & SELECTEDVALUE ( dim_client[client_tier], "all tiers" ) & " ending AUM by month versus the prior year; latest "
+    & FORMAT ( [Ending AUM] / 1e9, "$#,0.00" ) & " billion vs " & FORMAT ( [Ending AUM LY] / 1e9, "$#,0.00" ) & " billion a year earlier."
