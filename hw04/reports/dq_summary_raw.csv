@@ -1,0 +1,58 @@
+severity,group,table,column,check,rows_affected,detail
+ERROR,1 Column,dim_client,state,value outside allowed list,78,"e.g. Pennsylvania, Florida, New York, New Jersey"
+ERROR,1 Column,fact_portfolio_snapshot,return_ytd,not a valid float,300,"e.g. 9.28%, 19.52%, 13.35%"
+ERROR,1 Column,fact_transactions,security_id,not a valid int,197175,"e.g. 45.0, 174.0, 478.0"
+ERROR,1 Column,fact_transactions,security_id,integer key stored as float text ('45.0'),197175,will not match dim_security.security_id as text
+ERROR,2 Single-table,dim_client,last_name,"near-duplicate clients (all fields equal, last name differs)",25,pairs e.g. 2240/2504; 2166/2514; 1703/2511
+ERROR,2 Single-table,dim_date,is_trading_day,NYSE holiday marked as trading day,47,contradicts the market calendar
+ERROR,2 Single-table,fact_portfolio_snapshot,return_ytd,percent text instead of decimal,300,"e.g. 9.28%, 19.52%, 13.35%"
+ERROR,2 Single-table,fact_transactions,shares,negative shares,836,types: {'Buy': 836}
+ERROR,3 Referential,fact_transactions,client_id,-> dim_client.client_id,200,0.07% orphan; 200 distinct orphan keys; 0 null keys
+ERROR,3 Referential,fact_transactions,security_id,-> dim_security.security_id,197175,100.00% orphan; 500 distinct orphan keys; 101597 null keys
+WARN,1 Column,dim_client,risk_profile,blank values,76,missing values
+WARN,1 Column,fact_portfolio_snapshot,return_ytd,"outside range [-0.9, 1.0]",1475,"min -0.993708, max 94.6682"
+WARN,2 Single-table,fact_fees,aum_basis,placeholder value 1000,386,unknown AUM stored as a round number
+WARN,2 Single-table,fact_portfolio_snapshot,aum,placeholder value 1000,420,unknown AUM stored as a round number
+WARN,4 Cross-table,dim_client,client_id,"client with no fee, snapshot or transaction rows",25,
+WARN,4 Cross-table,fact_portfolio_snapshot,*,snapshot month with no fee row,7350,"fees missing for those client-months, or not charged"
+WARN,4 Cross-table,fact_transactions,txn_date,Buy/Sell dated on a weekend or market holiday,44262,markets closed; cash movements on those days left alone
+INFO,1 Column,dim_advisor,advisor_id,primary key unique,0,unique
+INFO,1 Column,dim_benchmark,benchmark_id,primary key unique,0,unique
+INFO,1 Column,dim_client,client_id,primary key unique,0,unique
+INFO,1 Column,dim_date,date_id,primary key unique,0,unique
+INFO,1 Column,dim_security,sector,blank values,219,structural blank (check pattern)
+INFO,1 Column,dim_security,expense_ratio_bps,blank values,281,structural blank (check pattern)
+INFO,1 Column,dim_security,security_id,primary key unique,0,unique
+INFO,1 Column,fact_fees,fee_id,primary key unique,0,unique
+INFO,1 Column,fact_portfolio_snapshot,snapshot_id,primary key unique,0,unique
+INFO,1 Column,fact_transactions,security_id,blank values,101597,structural blank (check pattern)
+INFO,1 Column,fact_transactions,shares,blank values,101597,structural blank (check pattern)
+INFO,1 Column,fact_transactions,price,blank values,101597,structural blank (check pattern)
+INFO,1 Column,fact_transactions,txn_id,primary key unique,0,unique
+INFO,2 Single-table,dim_date,day_of_week,day name matches date,0,
+INFO,2 Single-table,dim_security,sector/expense_ratio_bps,blank sector on ETFs and blank expense ratio on stocks,500,100% of rows follow the ETF/stock pattern (structural)
+INFO,2 Single-table,dim_security,name,same name on different securities,6,tickers unique: True
+INFO,2 Single-table,fact_fees,amount,"amount = aum_basis × bps / 10,000 / 12",0,
+INFO,2 Single-table,fact_portfolio_snapshot,year/month,year and month match snapshot_date,0,
+INFO,2 Single-table,fact_portfolio_snapshot,active_alpha_ytd,return = benchmark + alpha (after % conversion),0,
+INFO,2 Single-table,fact_transactions,security_id/shares/price,"blank exactly on cash movements (Deposit, Withdrawal, Advisory Fee)",101597,pattern holds on 100.00% of rows
+INFO,2 Single-table,fact_transactions,amount,amount = |shares| × price on trades,0,
+INFO,3 Referential,dim_client,advisor_id,-> dim_advisor.advisor_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,dim_security,benchmark_id,-> dim_benchmark.benchmark_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_fees,client_id,-> dim_client.client_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_fees,advisor_id,-> dim_advisor.advisor_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_fees,fee_date,-> dim_date.date,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_portfolio_snapshot,client_id,-> dim_client.client_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_portfolio_snapshot,advisor_id,-> dim_advisor.advisor_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_portfolio_snapshot,benchmark_id,-> dim_benchmark.benchmark_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_portfolio_snapshot,snapshot_date,-> dim_date.date,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_transactions,advisor_id,-> dim_advisor.advisor_id,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,3 Referential,fact_transactions,txn_date,-> dim_date.date,0,0.00% orphan; 0 distinct orphan keys; 0 null keys
+INFO,4 Cross-table,dim_client,client_since,earlier than dim_date coverage (2020),1549,"an attribute, not a date key"
+INFO,4 Cross-table,dim_client,is_active,inactive clients still have current snapshots,0,
+INFO,4 Cross-table,fact_fees,advisor_id,advisor matches the client's advisor in dim_client,0,
+INFO,4 Cross-table,fact_fees,aum_basis,fee aum_basis equals snapshot aum for the same client-month,0,
+INFO,4 Cross-table,fact_portfolio_snapshot,advisor_id,advisor matches the client's advisor in dim_client,0,
+INFO,4 Cross-table,fact_portfolio_snapshot,account_type,matches dim_client.primary_account_type,0,
+INFO,4 Cross-table,fact_portfolio_snapshot,snapshot_date,snapshot dated before client_since,930,930 are the 1st of the joining month (monthly grain)
+INFO,4 Cross-table,fact_transactions,advisor_id,advisor matches the client's advisor in dim_client,0,

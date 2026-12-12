@@ -1,0 +1,21 @@
+Profiled 8 tables, 75 columns -> reports/profile_raw.csv
+57 findings -> reports/dq_summary_raw.csv: {'INFO': 40, 'ERROR': 10, 'WARN': 7}
+
+severity          group                   table         column                                                        check  rows_affected
+   ERROR       1 Column              dim_client          state                                   value outside allowed list             78
+   ERROR       1 Column fact_portfolio_snapshot     return_ytd                                            not a valid float            300
+   ERROR       1 Column       fact_transactions    security_id                                              not a valid int         197175
+   ERROR       1 Column       fact_transactions    security_id                    integer key stored as float text ('45.0')         197175
+   ERROR 2 Single-table              dim_client      last_name near-duplicate clients (all fields equal, last name differs)             25
+   ERROR 2 Single-table                dim_date is_trading_day                           NYSE holiday marked as trading day             47
+   ERROR 2 Single-table fact_portfolio_snapshot     return_ytd                              percent text instead of decimal            300
+   ERROR 2 Single-table       fact_transactions         shares                                              negative shares            836
+   ERROR  3 Referential       fact_transactions      client_id                                      -> dim_client.client_id            200
+   ERROR  3 Referential       fact_transactions    security_id                                  -> dim_security.security_id         197175
+    WARN       1 Column              dim_client   risk_profile                                                 blank values             76
+    WARN       1 Column fact_portfolio_snapshot     return_ytd                                    outside range [-0.9, 1.0]           1475
+    WARN 2 Single-table               fact_fees      aum_basis                                       placeholder value 1000            386
+    WARN 2 Single-table fact_portfolio_snapshot            aum                                       placeholder value 1000            420
+    WARN  4 Cross-table              dim_client      client_id             client with no fee, snapshot or transaction rows             25
+    WARN  4 Cross-table fact_portfolio_snapshot              *                               snapshot month with no fee row           7350
+    WARN  4 Cross-table       fact_transactions       txn_date                Buy/Sell dated on a weekend or market holiday          44262

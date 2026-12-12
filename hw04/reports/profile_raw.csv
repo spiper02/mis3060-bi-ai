@@ -1,0 +1,76 @@
+table,column,expected_type,rows,null_or_blank,null_pct,distinct,top_shapes,n_shapes,parse_fail,parse_fail_pct,whitespace_issues,numeric_min,numeric_max
+dim_advisor,advisor_id,int,25,0,0.0,25,99 (16); 9 (9),2,0,0.0,0,1.0,25.0
+dim_advisor,first_name,text,25,0,0.0,24,aaaaaaa (7); aaaaa (6); aaaaaaaa (4),6,0,0.0,0,,
+dim_advisor,last_name,text,25,0,0.0,24,aaaaaa (7); aaaaa (6); aaaaaaa (5),7,0,0.0,0,,
+dim_advisor,region,text,25,0,0.0,5,aaaaaaaaa (16); aaa-aaaaaaaa (6); aaaa (2),4,0,0.0,0,,
+dim_advisor,years_experience,int,25,0,0.0,17,99 (18); 9 (7),2,0,0.0,0,4.0,28.0
+dim_advisor,aum_target_mm,int,25,0,0.0,5,999 (14); 99 (11),2,0,0.0,0,50.0,200.0
+dim_advisor,certifications,text,25,0,0.0,5,"aaa (9); aaaa (6); aaa, aaa (6)",4,0,0.0,0,,
+dim_benchmark,benchmark_id,int,8,0,0.0,8,9 (8),1,0,0.0,0,1.0,8.0
+dim_benchmark,name,text,8,0,0.0,8,a&a 999 (1); aaaaaaaaa aa aaa aaaa (1); 99/99 aaaaa (1),8,0,0.0,0,,
+dim_benchmark,asset_class,text,8,0,0.0,7,aaaaa-aaaaa (2); aaaaaa (1); aaaaa aaaaaa (1),7,0,0.0,0,,
+dim_benchmark,ticker_proxy,text,8,0,0.0,8,aaa (5); aaaaa_9999 (1); aaaa (1),4,0,0.0,0,,
+dim_client,client_id,int,2525,0,0.0,2525,9999 (1526); 999 (900); 99 (90),4,0,0.0,0,1.0,2525.0
+dim_client,first_name,text,2525,0,0.0,505,aaaaa (669); aaaaaa (625); aaaaaaa (540),10,0,0.0,0,,
+dim_client,last_name,text,2525,0,0.0,778,aaaaaa (643); aaaaa (627); aaaaaaa (442),10,0,0.0,0,,
+dim_client,age,int,2525,0,0.0,53,99 (2525),1,0,0.0,0,28.0,80.0
+dim_client,city,text,2525,0,0.0,2291,aaaaaaaaaa (281); aaaaaaaaaaa (274); aaaaaaaaa (239),52,0,0.0,0,,
+dim_client,state,text,2525,0,0.0,27,aa (2447); aaaaaaaaaaaa (25); aaaaaaa (15),8,0,0.0,0,,
+dim_client,zip_code,zip,2525,0,0.0,2483,99999 (2525),1,0,0.0,0,,
+dim_client,risk_profile,text,2525,76,3.01,6,aaaaaaaa (762); aaaaaaaaaa aaaaaaaaaaaa (505); aaaaaaaaaaaa (471),5,0,0.0,0,,
+dim_client,client_tier,text,2525,0,0.0,3,aaaaaa (1529); aaa (741); aaaa (255),3,0,0.0,0,,
+dim_client,primary_account_type,text,2525,0,0.0,5,aaaaa (548); 999 (523); aaaa aaa (489),5,0,0.0,0,,
+dim_client,initial_aum,float,2525,0,0.0,2500,999999.99 (1318); 9999999.99 (604); 99999999.99 (206),8,0,0.0,0,50016.07,49901583.57
+dim_client,client_since,date,2525,0,0.0,1651,9999-99-99 (2525),1,0,0.0,0,,
+dim_client,advisor_id,int,2525,0,0.0,25,99 (1573); 9 (952),2,0,0.0,0,1.0,25.0
+dim_client,is_active,boolTF,2525,0,0.0,2,aaaa (2349); aaaaa (176),2,0,0.0,0,,
+dim_date,date_id,int,1827,0,0.0,1827,999 (900); 9999 (828); 99 (90),4,0,0.0,0,1.0,1827.0
+dim_date,date,date,1827,0,0.0,1827,9999-99-99 (1827),1,0,0.0,0,,
+dim_date,year,int,1827,0,0.0,5,9999 (1827),1,0,0.0,0,2020.0,2024.0
+dim_date,quarter,int,1827,0,0.0,4,9 (1827),1,0,0.0,0,1.0,4.0
+dim_date,month,int,1827,0,0.0,12,9 (1367); 99 (460),2,0,0.0,0,1.0,12.0
+dim_date,month_name,text,1827,0,0.0,12,aaaaaaaa (447); aaaaaaa (310); aaaaa (305),7,0,0.0,0,,
+dim_date,week_of_year,int,1827,0,0.0,53,99 (1512); 9 (315),2,0,0.0,0,1.0,53.0
+dim_date,day_of_week,text,1827,0,0.0,7,aaaaaa (783); aaaaaaaa (522); aaaaaaaaa (261),4,0,0.0,0,,
+dim_date,is_month_end,bool01,1827,0,0.0,2,9 (1827),1,0,0.0,0,,
+dim_date,is_quarter_end,bool01,1827,0,0.0,2,9 (1827),1,0,0.0,0,,
+dim_date,is_year_end,bool01,1827,0,0.0,2,9 (1827),1,0,0.0,0,,
+dim_date,is_trading_day,bool01,1827,0,0.0,2,9 (1827),1,0,0.0,0,,
+dim_security,security_id,int,500,0,0.0,500,999 (401); 99 (90); 9 (9),3,0,0.0,0,1.0,500.0
+dim_security,ticker,text,500,0,0.0,500,aaa (255); aaaa (245),2,0,0.0,0,,
+dim_security,name,text,500,0,0.0,497,aaaaa aaa aaaa (14); aaaaa aaa aaa. (13); aaaaaa aaa aaaa (11),233,0,0.0,0,,
+dim_security,asset_class,text,500,0,0.0,4,aaaaaa (281); aaaaa aaaaaa (120); aaaaaaaaaaa (58),4,0,0.0,0,,
+dim_security,sector,text,500,219,43.8,12,aaaaaaaaaa (73); aaaaaaaaa (56); aaaaaaaa aaaaaaa (35),8,0,0.0,0,,
+dim_security,benchmark_id,int,500,0,0.0,6,9 (500),1,0,0.0,0,1.0,7.0
+dim_security,is_etf,boolTF,500,0,0.0,2,aaaaa (281); aaaa (219),2,0,0.0,0,,
+dim_security,expense_ratio_bps,float,500,281,56.2,83,99.9 (207); 9.9 (12),2,0,0.0,0,3.0,95.0
+fact_fees,fee_id,int,122197,0,0.0,122197,99999 (90000); 999999 (22198); 9999 (9000),6,0,0.0,0,1.0,122197.0
+fact_fees,client_id,int,122197,0,0.0,2500,9999 (72859); 999 (44291); 99 (4576),4,0,0.0,0,1.0,2500.0
+fact_fees,advisor_id,int,122197,0,0.0,25,99 (76635); 9 (45562),2,0,0.0,0,1.0,25.0
+fact_fees,fee_date,date,122197,0,0.0,60,9999-99-99 (122197),1,0,0.0,0,,
+fact_fees,fee_type,text,122197,0,0.0,4,aaaaaaaaaa (71122); aaaaaaaa (32370); aaaaaaaaa (10259),4,0,0.0,0,,
+fact_fees,aum_basis,float,122197,0,0.0,121755,999999.99 (61310); 9999999.99 (30324); 99999999.99 (10477),10,0,0.0,0,1000.0,82386642.91
+fact_fees,bps_charged,float,122197,0,0.0,5217,99.99 (109848); 99.9 (12348); 999.99 (1),3,0,0.0,0,25.56,100.38
+fact_fees,amount,float,122197,0,0.0,81649,999.99 (63336); 9999.99 (28659); 99.99 (11167),10,0,0.0,0,0.65,29412.47
+fact_portfolio_snapshot,snapshot_id,int,129547,0,0.0,129547,99999 (90000); 999999 (29548); 9999 (9000),6,0,0.0,0,1.0,129547.0
+fact_portfolio_snapshot,client_id,int,129547,0,0.0,2500,9999 (77256); 999 (46933); 99 (4863),4,0,0.0,0,1.0,2500.0
+fact_portfolio_snapshot,advisor_id,int,129547,0,0.0,25,99 (81293); 9 (48254),2,0,0.0,0,1.0,25.0
+fact_portfolio_snapshot,benchmark_id,int,129547,0,0.0,3,9 (129547),1,0,0.0,0,1.0,8.0
+fact_portfolio_snapshot,snapshot_date,date,129547,0,0.0,60,9999-99-99 (129547),1,0,0.0,0,,
+fact_portfolio_snapshot,year,int,129547,0,0.0,5,9999 (129547),1,0,0.0,0,2020.0,2024.0
+fact_portfolio_snapshot,month,int,129547,0,0.0,12,9 (96272); 99 (33275),2,0,0.0,0,1.0,12.0
+fact_portfolio_snapshot,aum,float,129547,0,0.0,129062,999999.99 (65062); 9999999.99 (31976); 99999999.99 (11027),10,0,0.0,0,1000.0,82386642.91
+fact_portfolio_snapshot,return_ytd,float,129547,0,0.0,112233,9.999999 (74423); -9.999999 (41347); 9.99999 (7500),23,300,0.23,0,-0.993708,94.668215
+fact_portfolio_snapshot,benchmark_return_ytd,float,129547,0,0.0,180,9.999999 (79905); -9.999999 (30576); 9.99999 (11909),5,0,0.0,0,-0.23978,0.273845
+fact_portfolio_snapshot,active_alpha_ytd,float,129547,0,0.0,85398,9.999999 (63412); -9.999999 (52234); 9.99999 (6324),19,0,0.0,0,-1.22245,94.569541
+fact_portfolio_snapshot,cash_pct,float,129547,0,0.0,701,9.9999 (116653); 9.999 (11576); 9.99 (1318),3,0,0.0,0,0.01,0.08
+fact_portfolio_snapshot,account_type,text,129547,0,0.0,5,aaaaa (28221); 999 (26882); aaaa aaa (25005),5,0,0.0,0,,
+fact_transactions,txn_id,int,298772,0,0.0,298772,999999 (198773); 99999 (90000); 9999 (9000),6,0,0.0,0,1.0,298772.0
+fact_transactions,client_id,int,298772,0,0.0,2700,9999 (179565); 999 (107495); 99 (10792),4,0,0.0,0,1.0,3192.0
+fact_transactions,advisor_id,int,298772,0,0.0,25,99 (184906); 9 (113866),2,0,0.0,0,1.0,25.0
+fact_transactions,security_id,int,298772,101597,34.0,501,999.9 (157859); 99.9 (35626); 9.9 (3690),3,197175,100.0,0,1.0,500.0
+fact_transactions,txn_date,date,298772,0,0.0,1826,9999-99-99 (298772),1,0,0.0,0,,
+fact_transactions,txn_type,text,298772,0,0.0,6,aaa (83556); aaaa (59755); aaaaaaaa (53864),6,0,0.0,0,,
+fact_transactions,shares,float,298772,101597,34.0,193254,999.9999 (141451); 99.9999 (31852); 999.999 (14202),20,0,0.0,0,-499.6323,499.9981
+fact_transactions,price,float,298772,101597,34.0,48105,999.99 (144856); 99.99 (32504); 999.9 (16162),4,0,0.0,0,10.0,500.0
+fact_transactions,amount,float,298772,0,0.0,292741,99999.99 (165849); 999999.99 (42457); 9999.99 (39903),10,0,0.0,0,13.33,249302.33
