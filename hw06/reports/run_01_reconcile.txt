@@ -1,0 +1,20 @@
+Reconciliation: 91 rows, 91 match, 0 do not (0 present on only one side)
+
+PART C EVIDENCE
+(a) Ending AUM 12,729,572,078.86 | SUMX over clients 13,149,297,713.80 | difference 419,725,634.94 = last balances of 175 clients with no Dec 2024 snapshot (419,725,634.94)
+(b) 2024 Effective Fee Rate 45.53 bps vs Fee Yield 43.15 bps | snapshot AUM 2024 135,459,843,783.73 vs fee aum_basis 128,385,303,527.10 | 1,684 2024 snapshot rows have no fee row (AUM 7,074,540,256.63); yield on fee-matched snapshots only = 45.53 bps
+(c) last snapshot rows 2,325 (148 suspect) | weighted alpha excl. suspect 0.014480 | simple mean excl. suspect 0.008788 | weighted incl. suspect 0.016678
+(d) HNW    Organic 1.1843% | YoY 19.6402% | net flows 25,227,406.26 | Ending AUM LY 2,130,154,150.42 | Ending AUM 2,548,521,154.33
+(d) Retail Organic 9.8670% | YoY 19.1286% | net flows 44,184,047.61 | Ending AUM LY 447,795,648.67 | Ending AUM 533,452,497.89
+(d) UHNW   Organic 0.1004% | YoY 19.5931% | net flows 8,101,601.39 | Ending AUM LY 8,067,021,937.91 | Ending AUM 9,647,598,426.64
+
+PART D EVIDENCE (Top 10 Client Share: pinned vs. unpinned ranking)
+  Total          pinned 0.061589 | unpinned 0.061589
+  Year 2020      pinned 0.070411 | unpinned 0.070411
+  Year 2021      pinned 0.063754 | unpinned 0.063754
+  Year 2022      pinned 0.055309 | unpinned 0.055309
+  Year 2023      pinned 0.060379 | unpinned 0.060379
+  Year 2024      pinned 0.061589 | unpinned 0.061589
+  2024 | HNW     pinned 0.031397 | unpinned 0.031397
+  2024 | Retail  pinned 0.018348 | unpinned 0.018348
+  2024 | UHNW    pinned 0.081264 | unpinned 0.081264

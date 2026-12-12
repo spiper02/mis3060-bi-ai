@@ -1,0 +1,43 @@
+DEFINE
+    MEASURE _Measures[Top 10 Client Share Test] =
+        VAR LastSnapshotDate =
+            LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+        VAR TotalAUM = [Ending AUM]
+        VAR Top10Clients =
+            CALCULATETABLE ( TOPN ( 10, VALUES ( dim_client[client_id] ), [Ending AUM], DESC ), LastSnapshotDate )
+        RETURN
+            DIVIDE ( CALCULATE ( [Ending AUM], Top10Clients, LastSnapshotDate ), TotalAUM )
+    MEASURE _Measures[Last Snapshot] =
+        CALCULATE ( MAX ( fact_portfolio_snapshot[snapshot_date] ) )
+    MEASURE _Measures[Clients on Last Date] =
+        CALCULATE (
+            DISTINCTCOUNT ( fact_portfolio_snapshot[client_id] ),
+            LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+        )
+
+EVALUATE
+ROW (
+    "Last Snapshot", [Last Snapshot],
+    "Ending AUM", [Ending AUM],
+    "Top 10 Share", [Top 10 Client Share Test]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[Year],
+    "Last Snapshot", [Last Snapshot],
+    "Clients", [Clients on Last Date],
+    "Ending AUM", [Ending AUM],
+    "Top 10 Share", [Top 10 Client Share Test]
+)
+ORDER BY dim_date[Year]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_client[client_tier],
+    TREATAS ( { 2024 }, dim_date[Year] ),
+    "Clients", [Clients on Last Date],
+    "Ending AUM", [Ending AUM],
+    "Top 10 Share", [Top 10 Client Share Test]
+)
+ORDER BY dim_client[client_tier]

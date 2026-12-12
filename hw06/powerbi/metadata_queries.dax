@@ -1,0 +1,16 @@
+// Run each query separately in DAX query view, then copy the result grid.
+
+EVALUATE
+SELECTCOLUMNS (
+    FILTER ( INFO.VIEW.COLUMNS (), [DataCategory] <> "RowNumber" ),
+    [Table], "Column", [Name], [DataType], "DAX formula", [Expression], [IsHidden]
+)
+ORDER BY [Table]
+
+EVALUATE INFO.VIEW.RELATIONSHIPS ()
+
+EVALUATE
+SELECTCOLUMNS (
+    INFO.VIEW.MEASURES (),
+    [Table], "Measure", [Name], "DAX formula", [Expression], [FormatString], [State]
+)

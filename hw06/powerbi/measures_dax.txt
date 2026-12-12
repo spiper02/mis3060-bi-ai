@@ -1,0 +1,96 @@
+// ===== HW6 measures: create each one in the _Measures table (right-click _Measures -> New measure) =====
+// Your file already has Total Fees and Net Flows (from the ICEs) -- keep those, skip the two below.
+// Your file already has an ICE version of AUM-Weighted Alpha -- EDIT it to the formula below instead of creating a duplicate.
+// Paste ONE measure at a time (name = formula), press Enter, then set its format (Measure tools).
+
+Total Fees = SUM ( fact_fees[amount] )
+// Format: Currency, 2 decimals
+
+Net Flows =
+CALCULATE ( SUM ( fact_transactions[amount] ), fact_transactions[txn_type] = "Deposit" )
+    - CALCULATE ( SUM ( fact_transactions[amount] ), fact_transactions[txn_type] = "Withdrawal" )
+// Format: Currency, 2 decimals
+
+AUM (naive SUM) = SUM ( fact_portfolio_snapshot[aum] )
+// Format: Currency, 0 decimals  -- WRONG on purpose: sums balances across months. Never put on a report.
+
+Ending AUM =
+CALCULATE (
+    SUM ( fact_portfolio_snapshot[aum] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+)
+// Format: Currency, 2 decimals
+
+Ending Clients =
+CALCULATE (
+    DISTINCTCOUNT ( fact_portfolio_snapshot[client_id] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+)
+// Format: Whole number, thousands separator
+
+Avg AUM per Client = DIVIDE ( [Ending AUM], [Ending Clients] )
+// Format: Currency, 2 decimals
+
+Ending AUM LY = CALCULATE ( [Ending AUM], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+// Format: Currency, 2 decimals
+
+AUM YoY % = DIVIDE ( [Ending AUM] - [Ending AUM LY], [Ending AUM LY] )
+// Format: Percentage, 2 decimals
+
+Ending AUM PM = CALCULATE ( [Ending AUM], DATEADD ( dim_date[date], -1, MONTH ) )
+// Format: Currency, 2 decimals
+
+AUM MoM % = DIVIDE ( [Ending AUM] - [Ending AUM PM], [Ending AUM PM] )
+// Format: Percentage, 2 decimals
+
+Avg Monthly AUM =
+DIVIDE ( SUM ( fact_portfolio_snapshot[aum] ), DISTINCTCOUNT ( fact_portfolio_snapshot[snapshot_date] ) )
+// Format: Currency, 2 decimals
+
+Fee Yield (bps) = DIVIDE ( [Total Fees] * 12 * 10000, SUM ( fact_portfolio_snapshot[aum] ) )
+// Format: Decimal number, 2 decimals (custom format string: 0.00" bps")
+
+Organic Growth Rate = DIVIDE ( [Net Flows], [Ending AUM LY] )
+// Format: Percentage, 2 decimals
+
+AUM-Weighted Alpha =
+CALCULATE (
+    DIVIDE (
+        SUMX ( fact_portfolio_snapshot, fact_portfolio_snapshot[aum] * fact_portfolio_snapshot[active_alpha_ytd] ),
+        SUM ( fact_portfolio_snapshot[aum] )
+    ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) ),
+    fact_portfolio_snapshot[is_return_suspect] = 0
+)
+// Format: Percentage, 2 decimals
+
+Alpha Signal =
+VAR a = [AUM-Weighted Alpha]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( a ), BLANK (),
+        a >= 0.02, "Outperforming",
+        a <= -0.02, "Lagging",
+        "In line"
+    )
+// Text measure: no format needed
+
+
+// ===== Measure 11, drafted by Claude in the Part D session (claude/dax_session.md) =====
+// Fixed after testing: Claude named a variable "LastDate", which clashes with the DAX
+// function LASTDATE ("The syntax for 'LastDate' is incorrect"). Renamed to LastSnapshotDate.
+Top 10 Client Share =
+VAR LastSnapshotDate =
+    LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) )
+VAR TotalAUM = [Ending AUM]
+VAR Top10Clients =
+    CALCULATETABLE (
+        TOPN ( 10, VALUES ( dim_client[client_id] ), [Ending AUM], DESC ),
+        LastSnapshotDate
+    )
+VAR Top10AUM =
+    CALCULATE ( [Ending AUM], Top10Clients, LastSnapshotDate )
+RETURN
+    DIVIDE ( Top10AUM, TotalAUM )
+// Format: Percentage, 2 decimals

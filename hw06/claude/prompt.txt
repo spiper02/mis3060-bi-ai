@@ -1,0 +1,21 @@
+I'm building a DAX measure in Power BI for Wildcat Capital, a wealth manager. My model's exported metadata (columns, relationships and existing measures from the three INFO.VIEW queries) is pasted below.
+
+What the metadata can't tell you:
+- Grain: fact_portfolio_snapshot has one row per client per month, and every snapshot_date is the 1st of the month.
+- aum is a balance (semi-additive): it can be summed across clients for one date, but never across months.
+- active_alpha_ytd and return_ytd are year-to-date rates (non-additive).
+- dim_date is marked as the date table on dim_date[date]; the facts join to dim_date[date], not date_id.
+- The LocalDateTable_* tables are Power BI auto date/time tables; ignore them.
+- I have already added this measure, which you should reuse rather than rewrite:
+  Ending AUM = CALCULATE ( SUM ( fact_portfolio_snapshot[aum] ), LASTNONBLANK ( dim_date[date], CALCULATE ( COUNTROWS ( fact_portfolio_snapshot ) ) ) )
+
+Business definition of the measure I need:
+Top 10 Client Share = the share of Ending AUM held by the 10 largest clients WITHIN THE CURRENT FILTER. For example, in a table by dim_client[client_tier] filtered to 2024, each tier's row should show the share of that tier's Ending AUM held by that tier's 10 largest clients. Hint from my instructor: TOPN over VALUES ( dim_client[client_id] ).
+
+Please give me:
+1. The DAX for the measure (name: Top 10 Client Share), using only tables, columns and measures that exist in the metadata or the Ending AUM measure above.
+2. A plain-English explanation of its filter context: how TOPN, VALUES and CALCULATE interact, and what happens at the grand total, in a single year, and in the tier table.
+3. A DAX test query I can run in DAX query view to check it (grand total, by year, and by tier for 2024).
+4. Anything that could make the result wrong or surprising.
+
+[model_metadata.md pasted here]
